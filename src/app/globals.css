@@ -6,12 +6,12 @@
 }
 
 :root {
-  --canvas: #f8fafc;
+  --canvas: #fafafa;
   --surface: #ffffff;
-  --ink: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --telkom-blue: #1d4ed8;
+  --ink: #111111;
+  --muted: #666666;
+  --border: #e5e5e5;
+  --critical: #991b1b;
 }
 
 body {

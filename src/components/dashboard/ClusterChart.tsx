@@ -4,7 +4,6 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Cell,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -13,56 +12,41 @@ import {
 import type { DistribusiHurufPoint, DistribusiKlaster } from "@/types/akademik";
 
 export function GradeDistributionChart({ data }: { data: DistribusiHurufPoint[] }) {
-  const colors: Record<string, string> = {
-    A: "#059669",
-    AB: "#10B981",
-    B: "#1D4ED8",
-    BC: "#3B82F6",
-    C: "#D97706",
-    D: "#EA580C",
-    E: "#DC2626",
-  };
-
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-5">
-      <div className="mb-4">
-        <h2 className="text-base font-semibold text-slate-900">
-          Distribusi Nilai Mutu (A–E)
-        </h2>
-        <p className="text-xs text-slate-500">
-          Agregasi seluruh rekap mata kuliah aktif mahasiswa
+    <div className="rounded-md border border-neutral-200 bg-white p-5">
+      <div className="mb-5">
+        <h2 className="text-sm font-semibold text-neutral-950">Distribusi Nilai</h2>
+        <p className="mt-0.5 text-xs text-neutral-500">
+          Rekap nilai huruf seluruh mata kuliah aktif
         </p>
       </div>
       <div className="h-56 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 12, left: -18, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" vertical={false} />
             <XAxis
               dataKey="huruf"
-              tick={{ fill: "#334155", fontSize: 12, fontWeight: 600 }}
-              axisLine={{ stroke: "#CBD5E1" }}
+              tick={{ fill: "#404040", fontSize: 12, fontWeight: 500 }}
+              axisLine={{ stroke: "#E5E5E5" }}
               tickLine={false}
             />
             <YAxis
               allowDecimals={false}
-              tick={{ fill: "#64748B", fontSize: 12 }}
+              tick={{ fill: "#666666", fontSize: 12 }}
               axisLine={false}
               tickLine={false}
             />
             <Tooltip
               contentStyle={{
                 backgroundColor: "#FFFFFF",
-                borderColor: "#CBD5E1",
-                borderRadius: "8px",
+                borderColor: "#E5E5E5",
+                borderRadius: "6px",
                 fontSize: "12px",
+                boxShadow: "none",
               }}
-              formatter={(value: number) => [`${value} rekap MK`, "Jumlah"]}
+              formatter={(value: number) => [`${value} rekap`, "Jumlah"]}
             />
-            <Bar dataKey="jumlah" radius={[4, 4, 0, 0]} maxBarSize={36}>
-              {data.map((entry) => (
-                <Cell key={entry.huruf} fill={colors[entry.huruf] ?? "#1E293B"} />
-              ))}
-            </Bar>
+            <Bar dataKey="jumlah" fill="#262626" radius={[3, 3, 0, 0]} maxBarSize={32} />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -76,55 +60,50 @@ export function ClusterSummaryCard({ klaster }: { klaster: DistribusiKlaster }) 
 
   const rows = [
     {
-      label: "High Achiever",
-      rule: "IPK ≥ 3.50 & Presensi ≥ 85%",
+      label: "Unggul",
+      rule: "IPK minimal 3 koma 5 dan hadir minimal 85 persen",
       count: klaster.highAchiever,
       pct: Math.round((klaster.highAchiever / total) * 100),
-      barColor: "bg-emerald-600",
-      textColor: "text-emerald-700",
+      barColor: "bg-neutral-900",
     },
     {
-      label: "On-Track",
-      rule: "2.75 ≤ IPK < 3.50 & Presensi ≥ 75%",
+      label: "Stabil",
+      rule: "IPK menengah dan hadir minimal 75 persen",
       count: klaster.onTrack,
       pct: Math.round((klaster.onTrack / total) * 100),
-      barColor: "bg-blue-700",
-      textColor: "text-blue-700",
+      barColor: "bg-neutral-500",
     },
     {
-      label: "Underperforming",
-      rule: "IPK < 2.75 atau Presensi < 75%",
+      label: "Rentan",
+      rule: "IPK rendah atau hadir di bawah 75 persen",
       count: klaster.underperforming,
       pct: Math.round((klaster.underperforming / total) * 100),
-      barColor: "bg-red-600",
-      textColor: "text-red-700",
+      barColor: "bg-neutral-300",
     },
   ];
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-5">
-      <div className="mb-4">
-        <h2 className="text-base font-semibold text-slate-900">
-          Performance Clustering
-        </h2>
-        <p className="text-xs text-slate-500">
-          Klasifikasi objektif berbasis IPK dan tingkat presensi
+    <div className="rounded-md border border-neutral-200 bg-white p-5">
+      <div className="mb-5">
+        <h2 className="text-sm font-semibold text-neutral-950">Klaster Performa</h2>
+        <p className="mt-0.5 text-xs text-neutral-500">
+          Pengelompokan berdasarkan IPK dan presensi
         </p>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-5">
         {rows.map((row) => (
           <div key={row.label}>
-            <div className="flex items-baseline justify-between text-sm">
+            <div className="flex items-baseline justify-between gap-2 text-sm">
               <div>
-                <span className="font-semibold text-slate-900">{row.label}</span>
-                <span className="ml-2 text-xs text-slate-500">{row.rule}</span>
+                <span className="font-medium text-neutral-950">{row.label}</span>
+                <p className="text-xs text-neutral-500">{row.rule}</p>
               </div>
-              <span className={`font-mono text-sm font-bold tabular-nums ${row.textColor}`}>
-                {row.count} ({row.pct}%)
+              <span className="shrink-0 font-mono text-sm font-semibold tabular-nums text-neutral-900">
+                {row.count} orang
               </span>
             </div>
-            <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-neutral-100">
               <div
                 className={`h-full rounded-full ${row.barColor}`}
                 style={{ width: `${row.pct}%` }}

@@ -16,9 +16,8 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "EduPulse Analytics — Student Performance Analytics",
-  description:
-    "Dasbor analitik performa akademik dan sistem peringatan dini mahasiswa — S1 Sains Data, Telkom University Bandung.",
+  title: "EduPulse Analytics",
+  description: "Pemantauan performa akademik mahasiswa S1 Sains Data Telkom University",
 };
 
 export default function RootLayout({
@@ -28,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${plusJakartaSans.variable} ${jetBrainsMono.variable}`}>
-      <body className="min-h-screen bg-slate-50 text-slate-900">
+      <body className="min-h-screen bg-[#FAFAFA] text-[#111111]">
         <AppShell>{children}</AppShell>
       </body>
     </html>

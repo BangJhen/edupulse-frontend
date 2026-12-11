@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { AlertCircle, ArrowRight, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { api } from "@/lib/api";
 import type { DashboardSummary } from "@/types/akademik";
 import { GpaTrendChart } from "@/components/dashboard/GpaTrendChart";
@@ -25,7 +25,7 @@ export default function DashboardPage() {
       const summary = await api.getDashboard();
       setData(summary);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Gagal memuat data dasbor.");
+      setError(err instanceof Error ? err.message : "Gagal memuat data dasbor");
     } finally {
       setLoading(false);
     }
@@ -39,11 +39,11 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Dasbor Performa Akademik
+          <h1 className="text-2xl font-semibold tracking-tight text-neutral-950">
+            Dasbor
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Pemantauan IPK, presensi kehadiran, klaster performa, dan peringatan dini risiko mahasiswa.
+          <p className="mt-1 text-sm text-neutral-500">
+            Ringkasan capaian akademik mahasiswa semester aktif
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -51,17 +51,16 @@ export default function DashboardPage() {
             type="button"
             onClick={loadDashboard}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 bg-white px-3 py-2 text-xs font-medium text-neutral-700 transition-colors hover:bg-neutral-100 disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-            Segarkan Data
+            Segarkan
           </button>
           <Link
             href="/mahasiswa"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
+            className="inline-flex items-center rounded-md bg-neutral-900 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-neutral-800"
           >
-            Kelola Mahasiswa
-            <ArrowRight className="h-3.5 w-3.5" />
+            Daftar Mahasiswa
           </Link>
         </div>
       </div>
@@ -73,62 +72,50 @@ export default function DashboardPage() {
           {[1, 2, 3, 4].map((n) => (
             <div
               key={n}
-              className="h-28 animate-pulse rounded-lg border border-slate-200 bg-white p-5"
+              className="h-28 animate-pulse rounded-md border border-neutral-200 bg-white p-5"
             />
           ))}
         </div>
       ) : data ? (
         <>
-          {/* 4 Institutional KPI Strip */}
           <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-lg border border-slate-200 bg-white p-5">
-              <p className="text-xs font-medium text-slate-500">
-                Total Mahasiswa Terdaftar
-              </p>
-              <p className="mt-2 font-mono text-3xl font-extrabold tabular-nums text-slate-900">
+            <div className="rounded-md border border-neutral-200 bg-white p-5">
+              <p className="text-xs font-medium text-neutral-500">Total Mahasiswa</p>
+              <p className="mt-2 font-mono text-3xl font-semibold tabular-nums text-neutral-950">
                 {data.totalMahasiswaTerdaftar}
               </p>
-              <p className="mt-2 text-xs text-slate-500">
-                Counter statis dari kelas Mahasiswa
-              </p>
+              <p className="mt-2 text-xs text-neutral-500">Terdaftar aktif</p>
             </div>
 
-            <div className="rounded-lg border border-slate-200 bg-white p-5">
-              <p className="text-xs font-medium text-slate-500">Rata-Rata IPK</p>
-              <p className="mt-2 font-mono text-3xl font-extrabold tabular-nums text-blue-700">
+            <div className="rounded-md border border-neutral-200 bg-white p-5">
+              <p className="text-xs font-medium text-neutral-500">Rerata IPK</p>
+              <p className="mt-2 font-mono text-3xl font-semibold tabular-nums text-neutral-950">
                 {data.rataRataIpk.toFixed(2)}
               </p>
-              <p className="mt-2 text-xs text-slate-500">
-                Ambang batas kelayakan ≥ 2.00
-              </p>
+              <p className="mt-2 text-xs text-neutral-500">Batas minimal 2</p>
             </div>
 
-            <div className="rounded-lg border border-slate-200 bg-white p-5">
-              <p className="text-xs font-medium text-slate-500">
-                Rata-Rata Presensi
-              </p>
-              <p className="mt-2 font-mono text-3xl font-extrabold tabular-nums text-emerald-700">
+            <div className="rounded-md border border-neutral-200 bg-white p-5">
+              <p className="text-xs font-medium text-neutral-500">Rerata Presensi</p>
+              <p className="mt-2 font-mono text-3xl font-semibold tabular-nums text-neutral-950">
                 {data.rataRataKehadiran.toFixed(1)}%
               </p>
-              <p className="mt-2 text-xs text-slate-500">
-                Syarat minimal ikut UAS ≥ 75.0%
-              </p>
+              <p className="mt-2 text-xs text-neutral-500">Minimal hadir 75 persen</p>
             </div>
 
-            <div className="rounded-lg border border-red-200 bg-red-50/60 p-5">
-              <p className="text-xs font-medium text-red-700">
-                Mahasiswa Berisiko (High / Critical)
-              </p>
-              <p className="mt-2 font-mono text-3xl font-extrabold tabular-nums text-red-700">
+            <div className="rounded-md border border-neutral-200 bg-white p-5">
+              <p className="text-xs font-medium text-neutral-500">Mahasiswa Berisiko</p>
+              <p
+                className={`mt-2 font-mono text-3xl font-semibold tabular-nums ${
+                  data.jumlahAtRisk > 0 ? "text-[#991B1B]" : "text-neutral-950"
+                }`}
+              >
                 {data.jumlahAtRisk}
               </p>
-              <p className="mt-2 text-xs text-red-700">
-                Perlu sesi perwalian & intervensi dini
-              </p>
+              <p className="mt-2 text-xs text-neutral-500">Perlu pendampingan dini</p>
             </div>
           </section>
 
-          {/* Charts Grid */}
           <section className="grid gap-6 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <GpaTrendChart data={data.trenIpkSemester} />
@@ -138,62 +125,58 @@ export default function DashboardPage() {
             </div>
           </section>
 
-          {/* Early Warning List + Grade Distribution */}
           <section className="grid gap-6 lg:grid-cols-12">
-            <div className="rounded-lg border border-slate-200 bg-white p-5 lg:col-span-7">
-              <div className="mb-4 flex items-center justify-between">
-                <div>
-                  <h2 className="text-base font-semibold text-slate-900">
-                    Peringatan Dini Risiko Akademik (Early Warning)
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    Evaluasi otomatis berdasarkan presensi, nilai tugas/UTS, IPK, dan kontrak beasiswa
-                  </p>
-                </div>
-                <AlertCircle className="h-5 w-5 text-red-600" />
+            <div className="rounded-md border border-neutral-200 bg-white p-5 lg:col-span-7">
+              <div className="mb-4">
+                <h2 className="text-sm font-semibold text-neutral-950">
+                  Peringatan Dini
+                </h2>
+                <p className="mt-0.5 text-xs text-neutral-500">
+                  Mahasiswa yang membutuhkan perhatian dosen wali
+                </p>
               </div>
 
               {data.daftarPeringatan.length === 0 ? (
-                <p className="rounded-md border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-                  Seluruh mahasiswa berada pada status performa aman.
+                <p className="rounded-md border border-neutral-200 bg-neutral-50 p-4 text-xs text-neutral-600">
+                  Seluruh mahasiswa berada pada kondisi aman
                 </p>
               ) : (
-                <div className="divide-y divide-slate-200">
+                <div className="divide-y divide-neutral-200">
                   {data.daftarPeringatan.map((item) => (
                     <div
                       key={item.nim}
-                      className="flex flex-col gap-3 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between"
+                      className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between"
                     >
-                      <div className="space-y-1">
+                      <div className="space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
                           <Link
                             href={`/mahasiswa/${item.nim}`}
-                            className="text-sm font-semibold text-slate-900 hover:text-blue-700 hover:underline"
+                            className="text-sm font-semibold text-neutral-950 hover:underline"
                           >
                             {item.nama}
                           </Link>
-                          <span className="font-mono text-xs text-slate-500">
+                          <span className="font-mono text-xs text-neutral-500">
                             {item.nim}
                           </span>
                           <RiskBadge risk={item.tingkatRisiko} />
                           <ClusterBadge klaster={item.klaster} />
                         </div>
-                        <ul className="space-y-0.5 text-xs text-slate-600">
+                        <ul className="space-y-1 text-xs text-neutral-600">
                           {item.peringatan.slice(0, 2).map((warn, idx) => (
-                            <li key={idx}>• {warn}</li>
+                            <li key={idx}>{warn}</li>
                           ))}
                         </ul>
                       </div>
                       <div className="flex shrink-0 items-center gap-4 sm:flex-col sm:items-end sm:gap-1">
-                        <div className="font-mono text-xs text-slate-700 tabular-nums">
-                          IPK <span className="font-bold">{item.ipk.toFixed(2)}</span> · Hadir{" "}
-                          <span className="font-bold">{item.presensi.toFixed(0)}%</span>
+                        <div className="flex items-center gap-3 font-mono text-xs text-neutral-700 tabular-nums">
+                          <span>IPK {item.ipk.toFixed(2)}</span>
+                          <span>Hadir {item.presensi.toFixed(0)}%</span>
                         </div>
                         <Link
                           href={`/mahasiswa/${item.nim}`}
-                          className="text-xs font-semibold text-blue-700 hover:underline"
+                          className="text-xs font-medium text-neutral-900 underline underline-offset-4 hover:text-neutral-600"
                         >
-                          Lihat detail
+                          Detail
                         </Link>
                       </div>
                     </div>
