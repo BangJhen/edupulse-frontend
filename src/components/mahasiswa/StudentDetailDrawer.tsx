@@ -6,6 +6,7 @@ import { ArrowUpRight, X } from "lucide-react";
 import { api } from "@/lib/api";
 import type { StudentDetail } from "@/types/akademik";
 import { ClusterBadge, RiskBadge } from "@/components/ui/RiskBadge";
+import { WarningList } from "@/components/ui/WarningList";
 
 interface StudentDetailDrawerProps {
   nim: string | null;
@@ -114,22 +115,7 @@ export function StudentDetailDrawer({ nim, onClose }: StudentDetailDrawerProps) 
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
                   Peringatan Dini
                 </h3>
-                {detail.earlyWarning.peringatanDini.length === 0 ? (
-                  <p className="mt-2 text-xs text-neutral-600">
-                    Tidak ada indikator risiko kritis
-                  </p>
-                ) : (
-                  <ul className="mt-2 space-y-2 text-xs text-[#991B1B]">
-                    {detail.earlyWarning.peringatanDini.map((w, idx) => (
-                      <li
-                        key={idx}
-                        className="rounded border border-neutral-200 bg-neutral-50 px-3 py-2"
-                      >
-                        {w}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <WarningList warnings={detail.earlyWarning.peringatanDini} />
               </div>
 
               <div>

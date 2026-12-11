@@ -11,6 +11,7 @@ import type {
   TipeKomponenNilai,
 } from "@/types/akademik";
 import { ClusterBadge, RiskBadge } from "@/components/ui/RiskBadge";
+import { WarningList } from "@/components/ui/WarningList";
 import { ConnectionBanner } from "@/components/ui/ConnectionBanner";
 
 export default function StudentDetailPage() {
@@ -219,22 +220,7 @@ export default function StudentDetailPage() {
               <div className="mt-4 space-y-4">
                 <div>
                   <p className="text-xs font-medium text-neutral-500">Peringatan Dini</p>
-                  {student.earlyWarning.peringatanDini.length === 0 ? (
-                    <p className="mt-1.5 text-xs text-neutral-600">
-                      Tidak ditemukan indikator risiko kritis
-                    </p>
-                  ) : (
-                    <ul className="mt-2 space-y-2 text-xs text-[#991B1B]">
-                      {student.earlyWarning.peringatanDini.map((w, i) => (
-                        <li
-                          key={i}
-                          className="rounded border border-neutral-200 bg-neutral-50 px-3 py-2"
-                        >
-                          {w}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  <WarningList warnings={student.earlyWarning.peringatanDini} />
                 </div>
 
                 <div>
