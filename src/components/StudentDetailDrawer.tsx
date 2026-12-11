@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { api } from "@/lib/api";
 import type { StudentDetail } from "@/types/akademik";
-import { ClusterBadge, RiskBadge } from "@/components/ui/RiskBadge";
-import { WarningList } from "@/components/ui/WarningList";
+import { ClusterBadge, RiskBadge } from "@/components/RiskBadge";
+import { WarningList } from "@/components/WarningList";
 
 interface StudentDetailDrawerProps {
   nim: string | null;

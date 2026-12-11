@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Download } from "lucide-react";
 import { api } from "@/lib/api";
 import type { ReportPreview } from "@/types/akademik";
-import { ConnectionBanner } from "@/components/ui/ConnectionBanner";
+import { ConnectionBanner } from "@/components/ConnectionBanner";
 
 export default function LaporanPage() {
   const [format, setFormat] = useState<"txt" | "csv">("txt");

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import type { MataKuliahItem } from "@/types/akademik";
-import { ConnectionBanner } from "@/components/ui/ConnectionBanner";
+import { ConnectionBanner } from "@/components/ConnectionBanner";
 
 export default function MataKuliahPage() {
   const [courses, setCourses] = useState<MataKuliahItem[]>([]);

@@ -5,15 +5,15 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { api } from "@/lib/api";
 import type { DashboardSummary, StudentSummary } from "@/types/akademik";
-import { GpaTrendChart } from "@/components/dashboard/GpaTrendChart";
+import { GpaTrendChart } from "@/components/GpaTrendChart";
 import {
   ClusterSummaryCard,
   GradeDistributionChart,
-} from "@/components/dashboard/ClusterChart";
-import { InteractiveScatterChart } from "@/components/dashboard/InteractiveScatterChart";
-import { InteractiveStudentTable } from "@/components/dashboard/InteractiveStudentTable";
-import { StudentDetailDrawer } from "@/components/mahasiswa/StudentDetailDrawer";
-import { ConnectionBanner } from "@/components/ui/ConnectionBanner";
+} from "@/components/ClusterChart";
+import { InteractiveScatterChart } from "@/components/InteractiveScatterChart";
+import { InteractiveStudentTable } from "@/components/InteractiveStudentTable";
+import { StudentDetailDrawer } from "@/components/StudentDetailDrawer";
+import { ConnectionBanner } from "@/components/ConnectionBanner";
 
 export default function DashboardPage() {
   const [data, setData] = useState<DashboardSummary | null>(null);

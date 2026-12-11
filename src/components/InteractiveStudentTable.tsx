@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { ArrowUpDown, Search } from "lucide-react";
 import type { StudentSummary } from "@/types/akademik";
-import { ClusterBadge, RiskBadge } from "@/components/ui/RiskBadge";
+import { ClusterBadge, RiskBadge } from "@/components/RiskBadge";
 
 interface InteractiveStudentTableProps {
   students: StudentSummary[];

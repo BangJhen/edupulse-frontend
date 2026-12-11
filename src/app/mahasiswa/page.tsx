@@ -5,9 +5,9 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowUpDown, Plus, Search } from "lucide-react";
 import { api } from "@/lib/api";
 import type { StudentSummary } from "@/types/akademik";
-import { ClusterBadge, RiskBadge } from "@/components/ui/RiskBadge";
-import { ConnectionBanner } from "@/components/ui/ConnectionBanner";
-import { AddStudentModal } from "@/components/mahasiswa/AddStudentModal";
+import { ClusterBadge, RiskBadge } from "@/components/RiskBadge";
+import { ConnectionBanner } from "@/components/ConnectionBanner";
+import { AddStudentModal } from "@/components/AddStudentModal";
 
 const RISK_FILTERS = [
   { value: "ALL", label: "Semua" },

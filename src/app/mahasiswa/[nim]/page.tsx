@@ -10,9 +10,9 @@ import type {
   StudentDetail,
   TipeKomponenNilai,
 } from "@/types/akademik";
-import { ClusterBadge, RiskBadge } from "@/components/ui/RiskBadge";
-import { WarningList } from "@/components/ui/WarningList";
-import { ConnectionBanner } from "@/components/ui/ConnectionBanner";
+import { ClusterBadge, RiskBadge } from "@/components/RiskBadge";
+import { WarningList } from "@/components/WarningList";
+import { ConnectionBanner } from "@/components/ConnectionBanner";
 
 export default function StudentDetailPage() {
   const params = useParams<{ nim: string }>();
